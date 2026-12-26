@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075c43">
+  <meta name="description" content="SIPANDU DISABILITAS - Sistem Informasi Pelayanan Kesehatan untuk Penyandang Disabilitas UPTD Puskesmas Pangkalbalam.">
+  <title>SIPANDU DISABILITAS | UPTD Puskesmas Pangkalbalam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#form-laporan">Lewati ke formulir pelaporan</a>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-brand">
+        <span class="mini-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2L20 6.5v11L12 22l-8-4.5v-11L12 2zm-1.5 5v3.5H7v3h3.5V17h3v-3.5H17v-3h-3.5V7h-3z"/>
+          </svg>
+        </span>
+        <strong>UPTD Puskesmas Pangkalbalam</strong>
+        <span class="utility-divider"></span>
+        <span class="location-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          Pangkalbalam · Bangka Belitung
+        </span>
+      </div>
+      <div class="utility-actions">
+        <div class="access-wrap">
+        <button class="utility-button" id="accessibility-toggle" type="button" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a2 2 0 100 4 2 2 0 000-4zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
+          <span>Aksesibilitas</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+          <div class="access-menu" id="accessibility-menu" hidden>
+            <button type="button" id="font-increase">A+ Perbesar teks</button>
+            <button type="button" id="font-decrease">A− Perkecil teks</button>
+            <button type="button" id="contrast-toggle">◐ Kontras tinggi</button>
+            <button type="button" id="reset-accessibility">Atur ulang</button>
+          </div>
+        </div>
+        <span class="utility-divider"></span>
+        <a class="utility-button" href="#bantuan">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+          Bantuan
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <a class="brand" href="#beranda" aria-label="SIPANDU DISABILITAS Beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img">
+          <path d="M32 4 55 17v27L32 59 9 44V17Z" fill="#e8f7ef" stroke="#0b8c62" stroke-width="3"/>
+          <path d="M27 14h10v8h8v9h-8v8H27v-8h-8v-9h8z" fill="#0b8c62"/>
+          <circle cx="19" cy="43" r="4.5" fill="#18a66e"/><circle cx="45" cy="43" r="4.5" fill="#18a66e"/>
+          <path d="M12 53c1-6 4.5-9 9-9s8 3 9 9M34 53c1-6 4.5-9 9-9s8 3 9 9" fill="none" stroke="#18a66e" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>SIPANDU DISABILITAS</strong>
+        <small>Sistem Informasi Pelayanan Kesehatan untuk Penyandang Disabilitas</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a class="nav-link active" href="#beranda">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Beranda
+      </a>
+      <a class="nav-link" href="#alur">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        Alur Layanan
+      </a>
+      <a class="nav-link" href="#informasi">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Informasi
+      </a>
+      <a class="nav-login" href="#login-petugas" id="login-button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        Login Petugas
+      </a>
+    </nav>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Layanan Kesehatan<br>yang Lebih Dekat,<br><em>Inklusif, dan Peduli</em></h1>
+        <p>Laporkan warga penyandang disabilitas yang membutuhkan pemantauan kesehatan atau kunjungan ke rumah.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#form-laporan">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>
+            Laporkan Warga <span aria-hidden="true">→</span>
+          </a>
+          <a class="button button-outline" href="tel:0717411731">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <a href="https://wa.me/6283182006088?text=Halo%20UPTD%20Puskesmas%20Pangkalbalam,%20saya%20butuh%20bantuan%20layanan%20SIPANDU%20DISABILITAS." target="_blank" rel="noopener noreferrer" class="button button-outline">
+            📞 Hubungi Hotline
+          </a>
+        </div>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Petugas kesehatan mendampingi warga penyandang disabilitas bersama keluarga">
+      <div class="hero-leaf leaf-one"></div><div class="hero-leaf leaf-two"></div>
+    </section>
+
+    <!-- Alur Layanan (Background Putih Menyatu & Ikon Vektor Bersih) -->
+    <section class="steps" id="alur" aria-label="Alur pelayanan">
+      <div class="step">
+        <span class="step-number">1</span>
+        <span class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </span>
+        <div><strong>Isi Formulir</strong><small>Laporkan data warga dengan lengkap</small></div>
+      </div>
+
+      <span class="step-chevron" aria-hidden="true">›</span>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </span>
+        <div><strong>Verifikasi Petugas</strong><small>Tim kami akan memverifikasi laporan</small></div>
+      </div>
+
+      <span class="step-chevron" aria-hidden="true">›</span>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <path d="M12 11v6"></path>
+            <path d="M9 14h6"></path>
+          </svg>
+        </span>
+        <div><strong>Kunjungan / Tindak Lanjut</strong><small>Petugas akan melakukan tindak lanjut</small></div>
+      </div>
+    </section>
+
+    <!-- Formulir Pelaporan -->
+    <section class="form-section" id="form-laporan">
+      <div class="form-heading">
+        <h2>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-4px;margin-right:8px;">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+          Formulir Pelaporan Warga Disabilitas
+        </h2>
+        <span class="privacy-note">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="vertical-align:-3px;margin-right:4px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          Semua data akan dijaga kerahasiaannya
+        </span>
+      </div>
+
+      <form id="report-form" novalidate>
+        <div class="form-grid">
+          <!-- Card 1 -->
+          <fieldset class="form-card reporter-card">
+            <legend>
+              <span class="legend-icon blue">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </span>
+              Identitas Pelapor
+            </legend>
+            <div class="field">
+              <label>Tipe Pelapor <b>*</b></label>
+              <div class="radio-row">
+                <label class="radio-label"><input type="radio" name="tipePelapor" value="Warga / Keluarga" checked> <span>Warga / Keluarga</span></label>
+                <label class="radio-label"><input type="radio" name="tipePelapor" value="Ketua RT/RW"> <span>Ketua RT/RW</span></label>
+                <label class="radio-label"><input type="radio" name="tipePelapor" value="Kelurahan"> <span>Kelurahan</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="namaPelapor">Nama Pelapor <b>*</b></label>
+              <input id="namaPelapor" name="namaPelapor" required maxlength="100" placeholder="Masukkan nama pelapor" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="nomorHp">Nomor HP <b>*</b></label>
+              <input id="nomorHp" name="nomorHp" required inputmode="tel" maxlength="20" placeholder="Contoh: 0812xxxxxxxx" autocomplete="tel">
+            </div>
+          </fieldset>
+
+          <!-- Card 2 -->
+          <fieldset class="form-card citizen-card">
+            <legend>
+              <span class="legend-icon green">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              </span>
+              Data Warga yang Dilaporkan
+            </legend>
+            <div class="field">
+              <label for="namaWarga">Nama Warga <b>*</b></label>
+              <input id="namaWarga" name="namaWarga" required maxlength="100" placeholder="Masukkan nama warga">
+            </div>
+            <div class="field">
+              <label for="jenisDisabilitas">Jenis Disabilitas (jika diketahui)</label>
+              <select id="jenisDisabilitas" name="jenisDisabilitas">
+                <option value="">Pilih jenis disabilitas</option>
+                <option>Disabilitas fisik</option>
+                <option>Disabilitas sensorik netra</option>
+                <option>Disabilitas sensorik rungu/wicara</option>
+                <option>Disabilitas intelektual</option>
+                <option>Disabilitas mental/psikososial</option>
+                <option>Disabilitas ganda/multipel</option>
+                <option>Belum diketahui</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <!-- Card 3 -->
+          <fieldset class="form-card location-card">
+            <legend>
+              <span class="legend-icon orange">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+              </span>
+              Alamat dan Lokasi Rumah
+            </legend>
+            <div class="field">
+              <label for="alamat">Alamat Lengkap <b>*</b></label>
+              <input id="alamat" name="alamat" required maxlength="250" placeholder="Contoh: Jl. Melati No. 10, Pangkalbalam">
+            </div>
+            <div class="gps-row">
+              <button class="button button-gps" id="get-location" type="button">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                Ambil Lokasi GPS
+              </button>
+              <span class="gps-status" id="gps-status" aria-live="polite">Lokasi belum diambil</span>
+            </div>
+            <div class="map-preview" id="map-preview">
+              <div class="map-grid-lines"></div><span class="map-road road-a"></span><span class="map-road road-b"></span>
+              <span class="map-water"></span>
+              <span class="map-pin">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#e94e45"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+              </span>
+              <span class="map-caption" id="map-caption">Peta lokasi akan tampil setelah GPS diambil</span>
+            </div>
+            <input type="hidden" name="latitude" id="latitude">
+            <input type="hidden" name="longitude" id="longitude">
+            <a class="map-link" id="map-link" href="#" target="_blank" rel="noopener" hidden>Buka lokasi di Google Maps ↗</a>
+          </fieldset>
+
+          <!-- Card 4 -->
+          <fieldset class="form-card health-card">
+            <legend>
+              <span class="legend-icon purple">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </span>
+              Kondisi dan Kebutuhan Kesehatan
+            </legend>
+            <div class="field">
+              <label for="kondisi">Keluhan / Kondisi Saat Ini <b>*</b></label>
+              <textarea id="kondisi" name="kondisi" required maxlength="1000" placeholder="Jelaskan kondisi yang dialami..."></textarea>
+            </div>
+            <div class="field">
+              <label>Jenis Bantuan yang Dibutuhkan</label>
+              <div class="check-list">
+                <label><input type="checkbox" name="bantuan" value="Pemeriksaan Kesehatan"> Pemeriksaan Kesehatan</label>
+                <label><input type="checkbox" name="bantuan" value="Obat-obatan"> Obat-obatan</label>
+                <label><input type="checkbox" name="bantuan" value="Kunjungan Rumah"> Kunjungan Rumah</label>
+                <label class="other-check"><input type="checkbox" name="bantuan" value="Lainnya" id="other-help"> Lainnya: <input id="other-help-text" name="bantuanLainnya" placeholder="Tuliskan kebutuhan" disabled></label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Baris Submit (Full-width seperti di foto referensi) -->
+        <div class="form-submit-row">
+          <button class="button button-submit" type="submit" id="submit-button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            Kirim Laporan
+          </button>
+          <div class="submit-meta">
+            <label class="consent"><input type="checkbox" id="consent" required> Saya menyatakan informasi yang disampaikan benar dan bersedia dihubungi petugas.</label>
+            <p class="form-disclaimer">Mohon isi data seperlunya. Hindari mencantumkan informasi medis yang tidak diperlukan. Laporan akan ditindaklanjuti oleh petugas Puskesmas sesuai prosedur pelayanan.</p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Strip Bantuan WhatsApp dengan Logo Resmi -->
+    <section class="help-strip" id="bantuan">
+      <div>
+        <strong>Butuh Bantuan Pengisian atau Konsultasi Darurat?</strong>
+        <small>Hubungi petugas piket Hotline UPTD Puskesmas Pangkalbalam pada jam pelayanan.</small>
+      </div>
+      <a class="whatsapp-button" href="https://wa.me/6283182006088" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+        Chat WhatsApp PKM
+      </a>
+    </section>
+
+<section class="info-band" id="informasi">
+  <div class="info-item">
+    <div class="info-emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="46" height="46">
+        <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#ffffff" stroke="#0d8a5e" stroke-width="4"/>
+        <path d="M26 17h12v9h9v12h-9v9H26v-9h-9V26h9z" fill="#0d8a5e"/>
+      </svg>
+    </div>
+    <div class="info-text">
+      <strong>UPTD Puskesmas Pangkalbalam</strong>
+      <small>Melayani dengan Hati, Menuju Masyarakat Sehat dan Inklusif</small>
+    </div>
+  </div>
+
+  <div class="info-item">
+    <div class="shield-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <path d="M24 4L8 10v12c0 10.5 6.8 20.3 16 23 9.2-2.7 16-12.5 16-23V10L24 4z" fill="#ffffff" stroke="#0d8a5e" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M17.5 24.5l4.5 4.5 9-9" fill="none" stroke="#0d8a5e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="info-text">
+      <strong>Data Anda aman bersama kami</strong>
+      <small>Informasi digunakan hanya untuk keperluan pelayanan kesehatan</small>
+    </div>
+  </div>
+
+      <!-- Siluet Kota & Jembatan Emas Pangkalpinang -->
+      <div class="city-silhouette" aria-hidden="true">
+        <svg viewBox="0 0 360 75" width="320" height="68" preserveAspectRatio="xMaxYMax meet">
+          <!-- Ombak Hijau Muda -->
+          <path d="M0 75 C90 55, 180 72, 260 56 C300 48, 335 45, 360 46 L360 75 Z" fill="#8ad1b3" opacity="0.55"/>
+          <path d="M40 75 C140 62, 230 65, 360 52 L360 75 Z" fill="#5bb892" opacity="0.45"/>
+          <!-- Siluet Bangunan & Jembatan Emas -->
+          <g fill="#75bfa1" opacity="0.7">
+            <rect x="65" y="42" width="16" height="24" rx="1"/>
+            <polygon points="63,42 73,34 83,42"/>
+            <rect x="85" y="36" width="22" height="30" rx="1"/>
+            <rect x="112" y="44" width="18" height="22" rx="1"/>
+            <path d="M135 64 V46 Q147 36 159 46 V64 Z"/>
+            <rect x="145" y="32" width="4" height="8"/>
+            <rect x="165" y="40" width="20" height="26"/>
+            <rect x="190" y="34" width="15" height="32"/>
+            <!-- Menara Jembatan Emas -->
+            <path d="M225 62 L231 16 L236 16 L242 62 Z"/>
+            <rect x="228" y="26" width="11" height="3"/>
+            <rect x="227" y="38" width="13" height="3"/>
+            <path d="M258 62 L264 16 L269 16 L275 62 Z"/>
+            <rect x="261" y="26" width="11" height="3"/>
+            <rect x="260" y="38" width="13" height="3"/>
+            <!-- Kabel Jembatan -->
+            <path d="M205 56 Q220 46 231 20 M242 20 Q250 38 258 20 M269 20 Q282 44 305 54" fill="none" stroke="#75bfa1" stroke-width="1.8"/>
+            <rect x="205" y="48" width="105" height="3"/>
+            <rect x="312" y="38" width="18" height="24"/>
+            <rect x="334" y="43" width="16" height="19"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>UPTD Puskesmas Pangkalbalam · Pangkalbalam, Kota Pangkalpinang</span>
+    <span>© <span id="year"></span> SIPANDU DISABILITAS</span>
+  </footer>
+
+  <dialog id="result-dialog" class="result-dialog">
+    <div class="dialog-icon" id="dialog-icon">✓</div>
+    <h3 id="dialog-title">Laporan siap dikirim</h3>
+    <p id="dialog-message"></p>
+    <button class="button button-primary" id="close-dialog" type="button">Mengerti</button>
+  </dialog>
+
+<!-- Dialog Login Petugas -->
+  <dialog id="login-dialog" class="result-dialog" style="text-align:left; max-width:380px;">
+    <h3 style="margin-bottom:4px;">Login Petugas Puskesmas</h3>
+    <p style="margin-bottom:14px; font-size:12.5px;">Masuk menggunakan akun pegawai UPTD Puskesmas Pangkalbalam.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="login-username">Username <b>*</b></label>
+        <input id="login-username" type="text" placeholder="Masukkan username" required />
+      </div>
+      <div class="field">
+        <label for="login-password">Password <b>*</b></label>
+        <input id="login-password" type="password" placeholder="Masukkan password" required />
+      </div>
+      <p id="login-error" style="color:#dc514c; font-size:12px; font-weight:700; display:none; margin:8px 0 0;"></p>
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button type="button" class="button button-outline" id="close-login" style="flex:1;">Batal</button>
+        <button type="submit" class="button button-primary" id="btn-submit-login" style="flex:1;">Masuk</button>
+      </div>
+    </form>
+  </dialog>
+
+<!-- Dialog Dashboard Petugas Workspace Besar -->
+  <dialog id="dashboard-dialog" class="result-dialog" style="text-align:left; max-width:96vw; width:96vw; height:92vh; padding:0; overflow:hidden; border-radius:16px;">
+    <!-- Header Hijau SIPANDU -->
+    <div style="background:#07583f; color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h3 style="margin:0; font-size:19px; color:#fff;">Panel Petugas — SIPANDU DISABILITAS</h3>
+        <small id="petugas-info" style="color:#bfe8d7; font-weight:600;"></small>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btn-export-csv" class="button" style="padding:7px 14px; font-size:12px; background:#0ea5e9; color:#fff; border:none;">⬇ Export Excel (CSV)</button>
+        <button type="button" id="btn-print-dash" class="button" style="padding:7px 14px; font-size:12px; background:#f59e0b; color:#fff; border:none;">🖨 Cetak Laporan</button>
+        <button type="button" id="refresh-laporan" class="button button-outline" style="padding:7px 14px; font-size:12px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.4);">↻ Muat Ulang</button>
+        <button type="button" id="logout-petugas" class="button button-primary" style="padding:7px 14px; font-size:12px; background:#dc514c; border:none;">Keluar</button>
+      </div>
+    </div>
+
+    <!-- Body Dashboard (75%+ Area Data) -->
+    <div style="padding:16px 22px; background:#f4f8f6; height:calc(92vh - 68px); display:flex; flex-direction:column; gap:12px; overflow:hidden;">
+      
+      <!-- 4 Kartu Ringkasan Statistik (Ringkas di Atas) -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; flex-shrink:0;">
+        <div style="background:#fff; padding:10px 14px; border-radius:10px; border-left:4px solid #07583f; box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+          <div style="font-size:10.5px; color:#5a7068; font-weight:700; text-transform:uppercase;">Total Laporan</div>
+          <div id="stat-total" style="font-size:22px; font-weight:800; color:#07583f;">0</div>
+        </div>
+        <div style="background:#fff; padding:10px 14px; border-radius:10px; border-left:4px solid #d97706; box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+          <div style="font-size:10.5px; color:#5a7068; font-weight:700; text-transform:uppercase;">Menunggu Verifikasi</div>
+          <div id="stat-menunggu" style="font-size:22px; font-weight:800; color:#d97706;">0</div>
+        </div>
+        <div style="background:#fff; padding:10px 14px; border-radius:10px; border-left:4px solid #6d28d9; box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+          <div style="font-size:10.5px; color:#5a7068; font-weight:700; text-transform:uppercase;">Dijadwalkan Kunjungan</div>
+          <div id="stat-jadwal" style="font-size:22px; font-weight:800; color:#6d28d9;">0</div>
+        </div>
+        <div style="background:#fff; padding:10px 14px; border-radius:10px; border-left:4px solid #0f766e; box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+          <div style="font-size:10.5px; color:#5a7068; font-weight:700; text-transform:uppercase;">Selesai Ditindaklanjuti</div>
+          <div id="stat-selesai" style="font-size:22px; font-weight:800; color:#0f766e;">0</div>
+        </div>
+      </div>
+
+  <!-- Menu Tab Petugas -->
+      <div style="display:flex; gap:8px; border-bottom:2px solid #dce9e5; padding-bottom:8px; flex-wrap:wrap; flex-shrink:0;">
+        <button type="button" class="dash-tab active" data-tab="tab-laporan" style="padding:8px 16px; border-radius:8px; border:none; font-weight:700; font-size:12.5px; cursor:pointer; background:#07583f; color:#fff;">📋 Laporan Masuk</button>
+        <button type="button" class="dash-tab" data-tab="tab-input-medis" style="padding:8px 16px; border-radius:8px; border:none; font-weight:700; font-size:12.5px; cursor:pointer; background:#e4eeea; color:#07583f;">🩺 Input Pemeriksaan</button>
+        <button type="button" class="dash-tab" data-tab="tab-rekap-medis" style="padding:8px 16px; border-radius:8px; border:none; font-weight:700; font-size:12.5px; cursor:pointer; background:#e4eeea; color:#07583f;">📊 Rekap Rekam Medis</button>
+        <button type="button" class="dash-tab" data-tab="tab-statistik" style="padding:8px 16px; border-radius:8px; border:none; font-weight:700; font-size:12.5px; cursor:pointer; background:#e4eeea; color:#07583f;">📈 Statistik</button>
+        <button type="button" class="dash-tab" data-tab="tab-admin" id="btn-tab-admin" style="padding:8px 16px; border-radius:8px; border:none; font-weight:700; font-size:12.5px; cursor:pointer; background:#e4eeea; color:#07583f;">👥 Kelola Akun</button>
+      </div>
+
+      <!-- TAB 1: DAFTAR LAPORAN MASUK -->
+      <div id="tab-laporan" class="dash-panel" style="background:#fff; padding:14px 16px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.04); flex:1; display:flex; flex-direction:column; overflow:hidden;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap; flex-shrink:0;">
+          <strong style="color:#07583f; font-size:14px;">Daftar Laporan Warga & Verifikasi Identitas</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="filter-status" style="padding:7px 10px; border:1px solid #c9ddd5; border-radius:8px; font-size:12px;">
+              <option value="">Semua Status</option>
+              <option>Menunggu Verifikasi</option>
+              <option>Terverifikasi</option>
+              <option>Dijadwalkan Kunjungan</option>
+              <option>Selesai Ditindaklanjuti</option>
+              <option>Data Tidak Valid</option>
+            </select>
+            <input type="text" id="cari-laporan" placeholder="Cari nama / NIK / tiket / alamat..." style="padding:7px 12px; border:1px solid #c9ddd5; border-radius:8px; font-size:12px; min-width:250px;" />
+          </div>
+        </div>
+        <div id="dashboard-content" style="flex:1; overflow:auto; font-size:12.5px;">
+          Memuat data laporan...
+        </div>
+      </div>
+
+      <!-- TAB 2: FORM INPUT PEMERIKSAAN KESEHATAN -->
+      <div id="tab-input-medis" class="dash-panel" style="display:none; background:#fff; padding:18px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.04); flex:1; overflow-y:auto;">
+        <strong style="color:#07583f; font-size:14px; display:block; margin-bottom:12px;">Input Hasil Kunjungan & Pemeriksaan Medis</strong>
+        <form id="form-pemeriksaan" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; font-size:12.5px;">
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">ID Tiket Laporan (Opsional)</label>
+            <input type="text" id="prk-tiket" placeholder="Contoh: SPD-261226-123" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Nama Warga Disabilitas *</label>
+            <input type="text" id="prk-nama" required placeholder="Nama pasien" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">NIK (16 Digit)</label>
+            <input type="text" id="prk-nik" placeholder="1971xxxxxxxxxxxx" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Tekanan Darah (mmHg)</label>
+            <input type="text" id="prk-td" placeholder="Contoh: 120/80" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Nadi (x/menit)</label>
+            <input type="text" id="prk-nadi" placeholder="Contoh: 80" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Suhu (°C)</label>
+            <input type="text" id="prk-suhu" placeholder="Contoh: 36.5" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">HB (g/dL)</label>
+            <input type="text" id="prk-hb" placeholder="Contoh: 13.2" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">GDS (mg/dL)</label>
+            <input type="text" id="prk-gds" placeholder="Contoh: 110" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Kolesterol (mg/dL)</label>
+            <input type="text" id="prk-kolesterol" placeholder="Contoh: 185" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">HIV</label>
+            <select id="prk-hiv" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+              <option>Belum Diperiksa</option><option>Non-Reaktif</option><option>Reaktif</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Sifilis</label>
+            <select id="prk-sifilis" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+              <option>Belum Diperiksa</option><option>Non-Reaktif</option><option>Reaktif</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:700; display:block; margin-bottom:4px;">HBsAg</label>
+            <select id="prk-hbsag" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+              <option>Belum Diperiksa</option><option>Non-Reaktif</option><option>Reaktif</option>
+            </select>
+          </div>
+          <div style="grid-column:1 / -1;">
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Diagnosa / Temuan</label>
+            <input type="text" id="prk-diagnosa" placeholder="Ringkasan hasil pemeriksaan" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div style="grid-column:1 / -1;">
+            <label style="font-weight:700; display:block; margin-bottom:4px;">Tindakan / Obat / Rencana Tindak Lanjut</label>
+            <input type="text" id="prk-tindakan" placeholder="Obat yang diberikan atau jadwal kontrol berikutnya" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          </div>
+          <div style="grid-column:1 / -1; text-align:right; margin-top:6px;">
+            <button type="submit" id="btn-simpan-prk" class="button button-primary" style="padding:10px 22px; font-size:13px;">Simpan Data Pemeriksaan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 3: REKAP REKAM MEDIS -->
+      <div id="tab-rekap-medis" class="dash-panel" style="display:none; background:#fff; padding:16px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.04); flex:1; overflow:auto;">
+        <strong style="color:#07583f; font-size:14px; display:block; margin-bottom:12px;">Riwayat & Rekap Pemeriksaan Pasien</strong>
+        <div id="rekap-medis-content" style="overflow-x:auto; font-size:12px;">
+          Memuat data pemeriksaan...
+        </div>
+      </div>
+
+      <!-- TAB 4: STATISTIK & GRAFIK SEDERHANA -->
+      <div id="tab-statistik" class="dash-panel" style="display:none; background:#fff; padding:18px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.04); flex:1; overflow-y:auto;">
+        <strong style="color:#07583f; font-size:15px; display:block; margin-bottom:14px;">Ringkasan Statistik Laporan SIPANDU</strong>
+        <div id="statistik-content" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px;"></div>
+      </div>
+
+      <!-- TAB 5: KELOLA AKUN PETUGAS (KHUSUS ADMIN) -->
+      <div id="tab-admin" class="dash-panel" style="display:none; background:#fff; padding:18px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.04); flex:1; overflow-y:auto;">
+        <strong style="color:#07583f; font-size:15px; display:block; margin-bottom:12px;">Kelola Akun Login Petugas</strong>
+        <form id="form-tambah-admin" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; background:#f4f8f6; padding:14px; border-radius:10px; margin-bottom:16px; font-size:12px;">
+          <input type="text" id="adm-username" placeholder="Username baru *" required style="padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          <input type="password" id="adm-password" placeholder="Password *" required style="padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          <input type="text" id="adm-nama" placeholder="Nama lengkap *" required style="padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          <input type="text" id="adm-nip" placeholder="NIP / ID (Opsional)" style="padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+          <select id="adm-role" style="padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+            <option>Petugas Kesehatan</option>
+            <option>Dokter PKM</option>
+            <option>Perawat / Bidan</option>
+            <option>Admin Sistem</option>
+          </select>
+          <button type="submit" id="btn-add-admin" class="button button-primary" style="padding:8px 14px; font-size:12px;">+ Tambah Akun</button>
+        </form>
+        <div id="admin-list-content" style="overflow-x:auto; font-size:12px;"></div>
+      </div>
+
+    </div>
+  </dialog>
+
+  <!-- Dialog Login Petugas -->
+  <dialog id="login-dialog" class="result-dialog" style="text-align:left; max-width:380px;">
+    <h3 style="margin-bottom:4px;">Login Petugas Puskesmas</h3>
+    <p style="margin-bottom:14px; font-size:12.5px;">Masuk menggunakan akun pegawai UPTD Puskesmas Pangkalbalam.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="login-username">Username <b>*</b></label>
+        <input id="login-username" type="text" placeholder="Masukkan username" required />
+      </div>
+      <div class="field">
+        <label for="login-password">Password <b>*</b></label>
+        <input id="login-password" type="password" placeholder="Masukkan password" required />
+      </div>
+      <p id="login-error" style="color:#dc514c; font-size:12px; font-weight:700; display:none; margin:8px 0 0;"></p>
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button type="button" class="button button-outline" id="close-login" style="flex:1;">Batal</button>
+        <button type="submit" class="button button-primary" id="btn-submit-login" style="flex:1;">Masuk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Lengkapi Identitas Disabilitas (NIK, Status KTP, KK, BPJS) -->
+  <dialog id="identitas-dialog" class="result-dialog" style="text-align:left; max-width:520px; width:92%; border-radius:14px; padding:22px;">
+    <h3 style="margin:0 0 4px; color:#07583f;">Lengkapi Identitas Disabilitas</h3>
+    <p id="id-subtitle" style="margin:0 0 14px; font-size:12px; color:#5a7068;"></p>
+    <form id="form-identitas" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12.5px;">
+      <input type="hidden" id="id-rowNumber" />
+      <div style="grid-column:1 / -1;">
+        <label style="font-weight:700; display:block; margin-bottom:3px;">Nama Lengkap Warga (Sesuai KTP)</label>
+        <input type="text" id="id-namaWarga" required style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+      </div>
+      <div>
+        <label style="font-weight:700; display:block; margin-bottom:3px;">NIK (16 Digit)</label>
+        <input type="text" id="id-nik" maxlength="16" placeholder="1971xxxxxxxxxxxx" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+      </div>
+      <div>
+        <label style="font-weight:700; display:block; margin-bottom:3px;">Status KTP</label>
+        <select id="id-statusKtp" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+          <option>Memiliki KTP-el</option>
+          <option>Belum Rekam / Proses</option>
+          <option>Tidak Memiliki KTP</option>
+          <option>Belum Diketahui</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-weight:700; display:block; margin-bottom:3px;">Nomor Kartu Keluarga (KK)</label>
+        <input type="text" id="id-noKk" maxlength="16" placeholder="1971xxxxxxxxxxxx" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+      </div>
+      <div>
+        <label style="font-weight:700; display:block; margin-bottom:3px;">Status BPJS / JKN</label>
+        <select id="id-statusBpjs" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+          <option>Aktif (PBI / Pemerintah)</option>
+          <option>Aktif (Mandiri / PPU)</option>
+          <option>Tidak Aktif / Menunggak</option>
+          <option>Belum Punya BPJS</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-weight:700; display:block; margin-bottom:3px;">Tanggal Lahir</label>
+        <input type="date" id="id-tglLahir" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+      </div>
+      <div>
+        <label style="font-weight:700; display:block; margin-bottom:3px;">Jenis Kelamin</label>
+        <select id="id-jenisKelamin" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+          <option>Laki-laki</option>
+          <option>Perempuan</option>
+        </select>
+      </div>
+      <div style="grid-column:1 / -1; display:flex; gap:8px; margin-top:10px;">
+        <button type="button" id="close-identitas" class="button button-outline" style="flex:1;">Batal</button>
+        <button type="submit" id="btn-simpan-identitas" class="button button-primary" style="flex:1;">Simpan Identitas</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Catatan & Jadwal Kunjungan -->
+  <dialog id="catatan-dialog" class="result-dialog" style="text-align:left; max-width:440px; width:92%; border-radius:14px; padding:22px;">
+    <h3 style="margin:0 0 4px; color:#07583f;">Catatan & Jadwal Kunjungan</h3>
+    <p id="cat-subtitle" style="margin:0 0 12px; font-size:12px; color:#5a7068;"></p>
+    <form id="form-catatan" style="font-size:12.5px;">
+      <input type="hidden" id="cat-rowNumber" />
+      <div style="margin-bottom:10px;">
+        <label style="font-weight:700; display:block; margin-bottom:4px;">Ubah Status Sekaligus</label>
+        <select id="cat-status" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;">
+          <option>Menunggu Verifikasi</option>
+          <option>Terverifikasi</option>
+          <option>Dijadwalkan Kunjungan</option>
+          <option>Selesai Ditindaklanjuti</option>
+          <option>Data Tidak Valid</option>
+        </select>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="font-weight:700; display:block; margin-bottom:4px;">Tanggal Kunjungan (Opsional)</label>
+        <input type="date" id="cat-tanggal" style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-weight:700; display:block; margin-bottom:4px;">Catatan Petugas</label>
+        <textarea id="cat-teks" rows="3" placeholder="Contoh: Bawa alat cek GDS & tensi..." style="width:100%; padding:8px; border:1px solid #c9ddd5; border-radius:8px;"></textarea>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="close-catatan" class="button button-outline" style="flex:1;">Batal</button>
+        <button type="submit" id="btn-simpan-catatan" class="button button-primary" style="flex:1;">Simpan Catatan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
